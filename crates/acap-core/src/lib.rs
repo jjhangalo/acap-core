@@ -5,6 +5,7 @@ pub mod crypto;
 pub mod error;
 pub mod jumbf;
 pub mod model;
+pub mod qr;
 
 pub use clock::{ClockProvider, FixedClock, SystemClock};
 pub use error::{AcapError, Result};
@@ -21,4 +22,11 @@ pub use model::{
 pub use crypto::{
     inspect_mandate_unverified, inspect_trust_bundle_unverified, sign_mandate, sign_trust_bundle,
     verify_mandate, verify_trust_bundle, Keypair,
+};
+
+pub use qr::{
+    decode_all_qr_texts_from_image, encode_print_qr_with_style, format_short_code,
+    normalize_and_validate_company_logo, OpticalReadabilityReport, QrCaptionMode, QrPrintArtifact,
+    QrVisualStyle, MAX_COMPANY_LOGO_PNG_BYTES, MAX_LOGO_AREA_RATIO, MIN_MODULE_SIZE_MM,
+    RECOMMENDED_LOGO_AREA_RATIO, RECOMMENDED_MODULE_SIZE_MM,
 };
