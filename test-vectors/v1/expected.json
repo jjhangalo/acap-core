@@ -1,0 +1,118 @@
+{
+  "author_pubkey_hex": "ed4928c628d1c2c6eae90338905995612959273a5c63f93636c14614ac8737d1",
+  "description": "Deterministic ACAP v1 test vectors. Keys are fixed TEST VECTOR KEY seeds (32 bytes of 0x01/0x02/0x03); never use in production.",
+  "envelope_sha256": "11806ca53dd717956635bd4845bc8ebe8e2fdfc22960bb5874f8876865de013b",
+  "org_root_pubkey_hex": "8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+  "short_code": "ACAP-2606-S99X",
+  "signed_at": "2026-10-15T12:00:00Z",
+  "trust_root_pubkey_hex": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+  "verification": {
+    "advisories": [],
+    "audit_trail": {
+      "clock_status": "OK",
+      "engine_version": "0.1.0",
+      "verified_at": "2026-10-16T12:00:00Z"
+    },
+    "checks": {
+      "author_signature": {
+        "passed": true,
+        "signer_id": "usr_1",
+        "signer_kid": "org_vector:usr_1:2026-10"
+      },
+      "corporate_authority": {
+        "mandate_id": "mnd_vector_1",
+        "organization_id": "org_vector",
+        "organization_name": "Vector Issuer Lda",
+        "passed": true
+      },
+      "format_consistency": {
+        "declared": "application/pdf",
+        "detected": "application/pdf",
+        "passed": true
+      },
+      "integrity": {
+        "computed_hash": "e377bf2a7918351914af33474eece0b30aa5a5ca3b11d737f89b4bea14f3f425",
+        "coverage_exhaustive": true,
+        "envelope_hash": "e377bf2a7918351914af33474eece0b30aa5a5ca3b11d737f89b4bea14f3f425",
+        "passed": true
+      },
+      "mandate_compliance": {
+        "context_divergences": [],
+        "expired": false,
+        "passed": true,
+        "revoked": false
+      }
+    },
+    "envelope": {
+      "attestation": {
+        "context_claims": {
+          "environmental_snapshot": {
+            "capture_device_uuid": "dev_vector_01",
+            "signed_at": "2026-10-15T12:00:00Z"
+          }
+        },
+        "document": {
+          "content_hash": "e377bf2a7918351914af33474eece0b30aa5a5ca3b11d737f89b4bea14f3f425",
+          "coverage_index": [
+            {
+              "length": 984,
+              "offset": 0
+            },
+            {
+              "length": 147,
+              "offset": 2090
+            }
+          ],
+          "declared_format": "application/pdf",
+          "hash_algorithm": "SHA-256"
+        },
+        "mandate_id": "mnd_vector_1",
+        "predecessor_manifest_hash": null,
+        "version": "1.0"
+      },
+      "envelope_sha256": "11806ca53dd717956635bd4845bc8ebe8e2fdfc22960bb5874f8876865de013b",
+      "mandate": {
+        "author_id": "usr_1",
+        "author_public_key_kid": "org_vector:usr_1:2026-10",
+        "expires_at": "2027-10-14T12:00:00Z",
+        "issued_at": "2026-10-14T12:00:00Z",
+        "mandate_id": "mnd_vector_1",
+        "org_id": "org_vector",
+        "role": "Director",
+        "scope": "internal_audit"
+      },
+      "print_projection": {
+        "author_id": "usr_1",
+        "author_public_key_kid": "org_vector:usr_1:2026-10",
+        "author_role": "Director",
+        "critical_fields": {
+          "capture_device_uuid": "dev_vector_01",
+          "referencia": "VECTOR-001"
+        },
+        "envelope_sha256": "11806ca53dd717956635bd4845bc8ebe8e2fdfc22960bb5874f8876865de013b",
+        "index_timestamp": "2026-10-15T12:00:00Z",
+        "issued_at": "2026-10-15T12:00:00Z",
+        "mandate_id": "mnd_vector_1",
+        "org_id": "org_vector",
+        "org_name": "Vector Issuer Lda"
+      },
+      "short_code": "ACAP-2606-S99X"
+    },
+    "is_valid": true,
+    "source": {
+      "channel": "jumbf_pdf",
+      "decode_confidence": 1.0,
+      "index_resolved": true,
+      "origin": "digital_file"
+    },
+    "status": "VALID",
+    "trust_data": {
+      "age_days": 2,
+      "issued_at": "2026-10-14T12:00:00Z",
+      "sequence": 1,
+      "stale": false,
+      "staleness_tier": "FRESH",
+      "version": "2026-10-14"
+    }
+  }
+}
