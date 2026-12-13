@@ -625,7 +625,7 @@ fn render_qr_rgb_with_logo(
     }
 
     // Match matrix parity (standard QR matrices are odd) so margins are perfectly symmetric.
-    if modules % 2 == 1 && pad_modules % 2 == 0 && pad_modules > 3 {
+    if modules % 2 == 1 && pad_modules.is_multiple_of(2) && pad_modules > 3 {
         pad_modules -= 1;
     }
 

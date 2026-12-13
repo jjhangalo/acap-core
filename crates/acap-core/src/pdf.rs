@@ -2419,7 +2419,7 @@ fn decode_pdf_image_xobject_to_luma(doc: &Document, stream: &Stream) -> Option<G
                 return None;
             }
             let mut luma = Vec::with_capacity((width as usize) * (height as usize));
-            for rgb in raw[..expected].chunks_exact(3) {
+            for rgb in raw[..expected].as_chunks::<3>().0 {
                 let y = ((77u32 * u32::from(rgb[0])
                     + 150u32 * u32::from(rgb[1])
                     + 29u32 * u32::from(rgb[2]))
@@ -2436,7 +2436,7 @@ fn decode_pdf_image_xobject_to_luma(doc: &Document, stream: &Stream) -> Option<G
                 return None;
             }
             let mut luma = Vec::with_capacity((width as usize) * (height as usize));
-            for cmyk in raw[..expected].chunks_exact(4) {
+            for cmyk in raw[..expected].as_chunks::<4>().0 {
                 let k_inv = 255u32 - u32::from(cmyk[3]);
                 let r = ((255u32 - u32::from(cmyk[0])) * k_inv) / 255;
                 let g = ((255u32 - u32::from(cmyk[1])) * k_inv) / 255;

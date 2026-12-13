@@ -1,6 +1,7 @@
 //! ACAP pure-Rust offline document signing and verification protocol library.
 
 pub mod clock;
+pub mod compliance;
 pub mod crypto;
 pub mod error;
 pub mod jumbf;
@@ -37,6 +38,12 @@ pub use pdf::{
     create_minimal_pdf, create_pdf_with_existing_qr, create_sample_pdf, detect_existing_page_qrs,
     stamp_pdf_with_options, DetectedPageQr, PageSelection, PrintStampCaption, QrAnchor,
     QrPlacement, StampPdfOptions, DEFAULT_ANCHOR_MARGIN_MM, PT_PER_MM, QR_COLLISION_MARGIN_MM,
+};
+
+pub use compliance::{
+    export_print_code, export_print_code_with_style, inspect, sign, stamp_pdf_for_print,
+    stamp_pdf_for_print_with_options, verify, verify_digital, verify_printed_image, SignOutput,
+    SignRequest, VerifyRequest,
 };
 
 pub use store::{
