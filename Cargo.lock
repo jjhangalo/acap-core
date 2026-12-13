@@ -32,6 +32,7 @@ name = "acap-verify"
 version = "0.1.0"
 dependencies = [
  "acap-core",
+ "chrono",
  "clap",
  "hex",
  "serde",
