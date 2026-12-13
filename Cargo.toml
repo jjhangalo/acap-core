@@ -1,0 +1,9 @@
+[workspace]
+resolver = "2"
+members = ["crates/acap-core", "crates/acap-verify"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["ACAP contributors"]
+license = "Apache-2.0"
