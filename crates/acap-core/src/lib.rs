@@ -7,6 +7,7 @@ pub mod jumbf;
 pub mod model;
 pub mod pdf;
 pub mod qr;
+pub mod store;
 
 pub use clock::{ClockProvider, FixedClock, SystemClock};
 pub use error::{AcapError, Result};
@@ -36,4 +37,10 @@ pub use pdf::{
     create_minimal_pdf, create_pdf_with_existing_qr, create_sample_pdf, detect_existing_page_qrs,
     stamp_pdf_with_options, DetectedPageQr, PageSelection, PrintStampCaption, QrAnchor,
     QrPlacement, StampPdfOptions, DEFAULT_ANCHOR_MARGIN_MM, PT_PER_MM, QR_COLLISION_MARGIN_MM,
+};
+
+pub use store::{
+    resolve_print_projection_from_backend, FsGenerationStore, GenerationStore,
+    GenerationStoreBackend, MandateRepository, StoreResolution, SyncReport, SyncState, TrustFloor,
+    TrustFloorStore,
 };
