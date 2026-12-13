@@ -5,6 +5,7 @@ pub mod crypto;
 pub mod error;
 pub mod jumbf;
 pub mod model;
+pub mod pdf;
 pub mod qr;
 
 pub use clock::{ClockProvider, FixedClock, SystemClock};
@@ -29,4 +30,10 @@ pub use qr::{
     normalize_and_validate_company_logo, OpticalReadabilityReport, QrCaptionMode, QrPrintArtifact,
     QrVisualStyle, MAX_COMPANY_LOGO_PNG_BYTES, MAX_LOGO_AREA_RATIO, MIN_MODULE_SIZE_MM,
     RECOMMENDED_LOGO_AREA_RATIO, RECOMMENDED_MODULE_SIZE_MM,
+};
+
+pub use pdf::{
+    create_minimal_pdf, create_pdf_with_existing_qr, create_sample_pdf, detect_existing_page_qrs,
+    stamp_pdf_with_options, DetectedPageQr, PageSelection, PrintStampCaption, QrAnchor,
+    QrPlacement, StampPdfOptions, DEFAULT_ANCHOR_MARGIN_MM, PT_PER_MM, QR_COLLISION_MARGIN_MM,
 };
