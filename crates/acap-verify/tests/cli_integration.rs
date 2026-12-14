@@ -134,7 +134,10 @@ fn verify_valid_digital_text_json_printed_and_tamper() {
         "{}",
         String::from_utf8_lossy(&out.stdout)
     );
-    assert!(String::from_utf8_lossy(&out.stdout).contains("VALID"));
+    let text = String::from_utf8_lossy(&out.stdout);
+    assert!(text.contains("VALID"), "{text}");
+    assert!(text.contains("tax_id=5412093"), "{text}");
+    assert!(text.contains("trust_bundle:"), "{text}");
 
     let mut args = verify_args(&fx, &fx.signed_path);
     args.push("--json");

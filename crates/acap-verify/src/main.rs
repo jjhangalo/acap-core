@@ -11,9 +11,9 @@ use std::process::ExitCode;
 use acap_core::compliance::{inspect, verify, verify_digital, verify_printed_image};
 use acap_core::crypto::{from_cbor, inspect_mandate_unverified, inspect_trust_bundle_unverified};
 use acap_core::{
-    format_short_code, FsGenerationStore, GenerationRecord, GenerationStoreBackend,
-    MandateRepository, SystemClock, TrustFloorStore, VerificationResult, VerificationStatus,
-    VerifyRequest,
+    format_short_code, verify_trust_bundle, FsGenerationStore, GenerationRecord,
+    GenerationStoreBackend, MandateRepository, SystemClock, TrustFloorStore, VerificationResult,
+    VerificationStatus, VerifyRequest,
 };
 use clap::{Parser, Subcommand, ValueEnum};
 
@@ -153,7 +153,7 @@ fn floor_dir(path: &Path) -> PathBuf {
     }
 }
 
-fn print_text_summary(result: &VerificationResult) {
+fn print_text_summary(result: &VerificationResult, org_tax_id: Option<&str>) {
     println!("status: {:?} (valid={})", result.status, result.is_valid);
     println!(
         "source: {} / {} (decode_confidence={}, index_resolved={})",
@@ -170,11 +170,24 @@ fn print_text_summary(result: &VerificationResult) {
             println!("envelope_sha256: {}", hex::encode(hash));
         }
         if let Some(proj) = &envelope.print_projection {
-            println!("org: {} ({})", proj.org_name, proj.org_id);
+            match org_tax_id.filter(|t| !t.trim().is_empty()) {
+                Some(tax_id) => {
+                    println!("org: {} ({}, tax_id={tax_id})", proj.org_name, proj.org_id);
+                }
+                None => println!("org: {} ({})", proj.org_name, proj.org_id),
+            }
             println!("author: {} [{}]", proj.author_id, proj.author_role);
             println!("mandate: {}", proj.mandate_id);
         }
     }
+    println!(
+        "trust_bundle: {} (seq={}, age={}d, tier={:?}, stale={})",
+        result.trust_data.version,
+        result.trust_data.sequence,
+        result.trust_data.age_days,
+        result.trust_data.staleness_tier,
+        result.trust_data.stale
+    );
     println!(
         "checks: integrity={} author_signature={} corporate_authority={} mandate_compliance={} format={}",
         result.checks.integrity.passed,
@@ -283,7 +296,17 @@ fn run_verify(args: VerifyArgs) -> ExitCode {
                     }
                 }
             } else {
-                print_text_summary(&result);
+                let org_tax_id = result
+                    .envelope
+                    .as_ref()
+                    .and_then(|e| e.print_projection.as_ref())
+                    .map(|p| p.org_id.as_str())
+                    .and_then(|org_id| {
+                        verify_trust_bundle(&trust_bundle, &trust_root_pubkey)
+                            .ok()
+                            .and_then(|(tb, _)| tb.find_org(org_id).map(|o| o.tax_id.clone()))
+                    });
+                print_text_summary(&result, org_tax_id.as_deref());
             }
             if result.is_valid {
                 ExitCode::from(0)

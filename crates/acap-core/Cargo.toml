@@ -8,7 +8,6 @@ description = "ACAP pure-Rust offline document signing and verification protocol
 
 [dependencies]
 base45 = "3"
-base64 = "0.22"
 chrono = { version = "0.4", features = ["serde"] }
 ciborium = "0.2"
 coset = "0.3"
